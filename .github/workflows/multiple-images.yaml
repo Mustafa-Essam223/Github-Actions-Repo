@@ -1,0 +1,16 @@
+name: Building Docker Image
+on: 
+    push:
+    workflow_dispatch:
+jobs: 
+    deploy:
+        strategy:
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+                image: [hello-world, alpine ]
+        runs-on: ${{ matrix.os }}
+        steps:
+            - name: docker info
+              run: echo docker info
+            - name: Run image on os ${{ matrix.os }} with image ${{ matrix.image }}
+              run: docker run ${{ matrix.image }}
