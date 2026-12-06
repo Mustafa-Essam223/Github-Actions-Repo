@@ -1,0 +1,22 @@
+name: Building Docker Image
+on: workflow_dispatch
+jobs:
+    docker:
+        #name: Build Docker Image
+        runs-on: ubuntu-latest
+        steps:
+            - name: Build the docker image
+              run: echo docker build -t $CONTAINER_REGISTRY/$DOCKER_USERNAME/$IMAGE_NAME:latest
+
+            - name: Docker Login 
+              run: echo docker login --username=$DOCKER_USERNAME --password=secrets.DOCKER_PASSWORD
+
+            - name: Docker publish 
+              run: echo docker push $CONTAINER_REGISTRY/$DOCKER_USERNAME/$IMAGE_NAME:latest
+
+    deploy: 
+        needs: docker 
+        runs-on: ubuntu-latest
+        steps:
+            - name: Docker run 
+              run: echo docker run -d -p 80:80 $CONTAINER_REGISTRY/$DOCKER_USERNAME/$IMAGE_NAME:latest
